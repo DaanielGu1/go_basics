@@ -3,7 +3,29 @@ package in
 import (
 	"testing" 
 	"strings"
+	"errors"
 )
+
+type IOGetStringNillWrapper struct {
+	err error
+}
+
+func (wrapper *IOGetStringNillWrapper) Write(p []byte) (n int, err error) {
+	return 0, wrapper.err
+}
+
+func TestIOGetStringNil(t *testing.T) {
+	w := &IOGetStringNillWrapper{err: errors.New("expected error")}
+	_, err := IOGetString("", nil, w)
+
+	if err == nil {
+		t.Error("expect an error, return nil")
+	}
+
+	if err != w.err {
+		t.Error("the errors don't match")
+	}
+}
 
 func TestGetString(t *testing.T) {
 	var r = strings.NewReader("Daniel")

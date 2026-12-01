@@ -27,15 +27,12 @@ func GetUserByName(db *DB, name string) *models.User { // OK
 	return nil
 }
 
-func CreateUser(db *DB, name string, password string, groupsStr ...string) bool { // OK
+func CreateUser(db *DB, name string, password string, groupsStr ...string) bool {
 	if !GroupsExists(db, groupsStr) {
 		return false
 	}
 	groups := ListGroupsByName(db, groupsStr)
 	id := db.users.GetLength()
-	if groups == nil {
-		groups = []models.Group{}
-	}
 
 	user := models.CreateNewUser(id+1, name, groups, password)
 	db.users.Add(user)
