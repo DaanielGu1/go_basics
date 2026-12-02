@@ -1,46 +1,57 @@
 package in
 
 import (
-	"fmt"
 	"Treino-em-go/database"
+	"fmt"
+	"io"
 )
 
-func NewUser() error {
-	fmt.Println("Creating a new user...")
-	name, err := IOGetString("Type user's name")
-
+// Creates a user from terminal.
+func NewUser(r io.Reader, w io.Writer) error{ // OK
+	fmt.Fprint(w, "Creating a new user...")
+	name, err := IOGetString("Type user's name: ", r, w)
+	
 	if err != nil {
 		return err
 	}
 
-	password, err := IOGetString("Type user's password")
+	password, err := IOGetString("Type user's password: ", r, w)
+	
 	if err != nil {
 		return err
 	}
-	for true {
-		passwordCheck, err := IOGetString("Type user's password again")
+	
+	for {
+		passwordCheck, err := IOGetString("Type user's password again: ", r, w)
 		if err != nil {
 			return err
 		}
+
 		if passwordCheck != password {
-			fmt.Println("Wrong password!")
+			fmt.Fprint(w, "Wrong password!")
 			continue
 		} else {
-			database.CreateUserFromTerminal(database.Database, name, password)
+			database.CreateUser(database.Database, name, password)
 		}
+		
 		return err
 	}
-	return err
 }
 
-func PrintUser() error {
-	name, err := IOGetString("Type wanted user's name")
+// Prints a user from terminal.
+func PrintUser(r io.Reader, w io.Writer) error { // OK
+	name, err := IOGetString("Type wanted user's name: ", r, w)
 	if err != nil {
 		return err
 	}
-	user := database.GetUserByName(database.Database, name)
 
-	fmt.Printf("User ID: %d, User name: %s", user.ID, user.Name)
+	user := database.GetUserByName(database.Database, name)
+	
+	if user != nil {
+		fmt.Fprintf(w, "User's ID: %d, User's name: %s\n", user.ID, user.Name)
+	} else {
+		fmt.Fprint(w, "Couldn't find this user.")
+	}
 
 	return err
 }

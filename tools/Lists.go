@@ -1,86 +1,136 @@
+// Ok
+
 package tools
 
 import "errors"
 
+// Defines singly linked list attributes.
 type SLL[T any] struct {
-	lenght int
-	rear   *node[T]
+	length int
+	head   *node[T]
 	tail   *node[T]
 }
 
+// Creates a sll in memory.
 func NewList[T any]() *SLL[T] {
-	return &SLL[T]{lenght: 0}
+	return &SLL[T]{length: 0}
 }
 
+// Adds an element on a sll.
 func (list *SLL[T]) Add(data T) {
 	n := newNode(data)
 
-	if list.lenght == 0 {
-		list.rear = n
+	if list.length == 0 {
+		list.head = n
 		list.tail = n
 	} else {
 		list.tail.next = n
 		list.tail = n
 	}
 
-	list.lenght++
+	list.length++
 }
 
-func (list *SLL[T]) Lenght() int {
-	return list.lenght
+// Returns sll's length.
+func (list *SLL[T]) GetLength() int {
+	return list.length
 }
 
-func (list *SLL[T]) Remove(index int) (T, bool) {
-	lastIndex := list.lenght - 1
+// Sets sll length
+func (sll *SLL[T]) SetLength(amount int) {
+	sll.length = amount
+}
 
-	if index > lastIndex || index < 0 || list.rear == nil {
-		panic(errors.New("Index error!"))
+// Removes the element from the sll and returns it.
+func (sll *SLL[T]) Remove(index int) T {
+	if sll.GetLength() <= 0 {
+		panic(errors.New("Empty list"))
 	}
+
+	if index < 0 {
+		index = sll.GetLength() + index
+
+		if index < 0 {
+			panic(errors.New("Index out of range"))
+		}
+	} else if index > sll.GetLength()-1 {
+		panic(errors.New("Index out of range"))
+	}
+
+	sll.SetLength(sll.GetLength() - 1)
 
 	if index == 0 {
-		deleted := list.rear.data
-		list.lenght--
+		data := sll.head.GetData()
+		sll.head = sll.head.GetNext()
 
-		if list.rear == list.tail {
-			list.rear = nil
-			list.tail = nil
-			return deleted, true
+		if sll.length == 0 {
+			sll.tail = nil
 		}
 
-		list.rear = list.rear.next
-		return deleted, true
+		return data
 	}
 
-	previousNode := list.rear
+	node := sll.head.Walk(index - 1)
+	data, ok := node.WalkGetData(1)
+	if !ok {
+		panic(errors.New("Index out of range"))
+	}
+	node.WalkSetNext(1)
 
-	for i := 1; i < index-1; i++ {
-		previousNode = previousNode.next
+	if index == sll.GetLength() {
+		sll.tail = node
 	}
 
-	n := previousNode.next
-	deleted := previousNode.next.data
-
-	previousNode.next = n.next
-	list.lenght--
-
-	return deleted, true
+	return data
 }
 
-/* 
-func (list *SLL[T]) Find(data any) T {
-	previousNode := list.rear
-	lastIndex := list.lenght - 1
-
-	for i := 0; i < lastIndex; i++ {
-		listData := previousNode.data
-		previousNode = previousNode.next
-
-		if data == listData {
-			return i
-
+// Sets searcher's index attribute to the element appearance indexes.
+func (sll *SLL[T]) Find(searcher ISearcher[T]) {
+	var currentNode = sll.head
+	for index := range sll.GetLength() {
+		searcher.Search(currentNode.GetData(), index)
+		if searcher.EarlyStop() {
+			return
 		}
+		currentNode = currentNode.GetNext()
+	}
+}
+
+// Returns the index of the first appearance of an element.
+func (sll *SLL[T]) SimpleFind(searcher ISimpleSearcher[T]) int {
+	var currentNode = sll.head
+	for index := range sll.GetLength() {
+		if searcher.Check(currentNode.GetData()) {
+			return index
+		}
+		currentNode = currentNode.GetNext()
 	}
 
 	return -1
 }
-*/
+
+// Return's an element on a sll based on an index.
+func (sll *SLL[T]) Get(index int) T {
+	if sll.GetLength() <= 0 {
+		panic(errors.New("Empty list"))
+	}
+
+	if index < 0 {
+		index = sll.GetLength() + index
+
+		if index < 0 {
+			panic(errors.New("Index out of range"))
+		}
+	} else {
+		if index > sll.GetLength()-1 {
+			panic(errors.New("Index out of range"))
+		}
+	}
+
+	node := sll.head
+	for range index {
+		node = node.next
+	}
+
+	return node.data
+}
