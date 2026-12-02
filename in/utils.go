@@ -7,6 +7,7 @@ import (
 	"io"
 )
 
+// Captures an input from terminal.
 func IOGetString(msg string, r io.Reader, w io.Writer) (string, error){
 	_, err := fmt.Fprint(w, msg)
 	if err != nil {
@@ -23,6 +24,7 @@ func IOGetString(msg string, r io.Reader, w io.Writer) (string, error){
 	return str,err
 }
 
+// Captures an input from terminal and converts it to int type.
 func IOGetInt(msg string, r io.Reader, w io.Writer) (int, error) {
 	s, err := IOGetString(msg, r, w)
 	if err != nil {

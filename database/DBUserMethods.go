@@ -5,6 +5,7 @@ import (
 	"Treino-em-go/tools"
 )
 
+// Returns a user based on it's id from the database's users list.
 func GetUserById(db *DB, id int) *models.User { // OK
 	for i := range db.users.GetLength() {
 		current := db.users.Get(i)
@@ -16,6 +17,7 @@ func GetUserById(db *DB, id int) *models.User { // OK
 	return nil
 }
 
+// Returns the first appearance of a user with the passed name from the database's users list.
 func GetUserByName(db *DB, name string) *models.User { // OK
 	for i := range db.users.GetLength() {
 		current := db.users.Get(i)
@@ -27,6 +29,7 @@ func GetUserByName(db *DB, name string) *models.User { // OK
 	return nil
 }
 
+// Creates and adds a user to the database.
 func CreateUser(db *DB, name string, password string, groupsStr ...string) bool {
 	if !GroupsExists(db, groupsStr) {
 		return false
@@ -40,12 +43,14 @@ func CreateUser(db *DB, name string, password string, groupsStr ...string) bool 
 	return true
 }
 
+// Removes and returns a user from the database.
 func (db *DB) RemoveUser(index int) *models.User { // OK
 	user := db.users.Remove(index)
 
 	return user
 }
 
+// Uses Find() on database's users list.
 func (db *DB) FindUser(searcher tools.ISearcher[*models.User]) {
 	db.users.Find(searcher)
 }

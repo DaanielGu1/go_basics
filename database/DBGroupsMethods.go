@@ -23,6 +23,7 @@ func GroupsExists(db *DB, names []string) bool {
 	return false
 }
 
+// Returns groups based on a slice of group names.
 func ListGroupsByName(db *DB, names []string) []models.Group {
 	groupList := make([]models.Group, len(names))
 	
@@ -38,6 +39,7 @@ func ListGroupsByName(db *DB, names []string) []models.Group {
 	return groupList
 }
 
+// Returns a group based on a name.
 func GetGroupByName(db *DB, name string) *models.Group {
 	for i := range db.groups.GetLength() {
 		current := db.groups.Get(i)
@@ -49,6 +51,7 @@ func GetGroupByName(db *DB, name string) *models.Group {
 	return nil
 }
 
+// Creates and adds a group to the database.
 func CreateGroup(db *DB, name string) bool {
 	groupL := []string{name}
 
@@ -63,12 +66,14 @@ func CreateGroup(db *DB, name string) bool {
 	return true
 }
 
+// Removes and returns a group from the database.
 func (db *DB) RemoveGroup(id int) *models.Group {
 	group := db.groups.Remove(id)
 
 	return group
 }
 
+// Uses Find() on database's group list.
 func (db *DB) FindGroup(searcher tools.ISearcher[*models.Group]) {
 	db.groups.Find(searcher)
 }

@@ -6,6 +6,7 @@ import (
 	"io"
 )
 
+// Creates a group from terminal.
 func NewGroup(r io.Reader, w io.Writer) error { // OK
 	fmt.Fprint(w, "Creating a new group...")
 	name, err := IOGetString("Type group's name: ", r, w)

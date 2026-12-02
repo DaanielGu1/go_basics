@@ -6,6 +6,7 @@ import (
 	"io"
 )
 
+// Creates a user from terminal.
 func NewUser(r io.Reader, w io.Writer) error{ // OK
 	fmt.Fprint(w, "Creating a new user...")
 	name, err := IOGetString("Type user's name: ", r, w)
@@ -37,6 +38,7 @@ func NewUser(r io.Reader, w io.Writer) error{ // OK
 	}
 }
 
+// Prints a user from terminal.
 func PrintUser(r io.Reader, w io.Writer) error { // OK
 	name, err := IOGetString("Type wanted user's name: ", r, w)
 	if err != nil {

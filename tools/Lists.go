@@ -4,16 +4,19 @@ package tools
 
 import "errors"
 
+// Defines singly linked list attributes.
 type SLL[T any] struct {
 	length int
 	head   *node[T]
 	tail   *node[T]
 }
 
+// Creates a sll in memory.
 func NewList[T any]() *SLL[T] {
 	return &SLL[T]{length: 0}
 }
 
+// Adds an element on a sll.
 func (list *SLL[T]) Add(data T) {
 	n := newNode(data)
 
@@ -28,14 +31,17 @@ func (list *SLL[T]) Add(data T) {
 	list.length++
 }
 
+// Returns sll's length.
 func (list *SLL[T]) GetLength() int {
 	return list.length
 }
 
+// Sets sll length
 func (sll *SLL[T]) SetLength(amount int) {
 	sll.length = amount
 }
 
+// Removes the element from the sll and returns it.
 func (sll *SLL[T]) Remove(index int) T {
 	if sll.GetLength() <= 0 {
 		panic(errors.New("Empty list"))
@@ -72,13 +78,13 @@ func (sll *SLL[T]) Remove(index int) T {
 	node.WalkSetNext(1)
 
 	if index == sll.GetLength() {
-		//VALOR DA LISTA ANTERIORMENTE FOI REDUZIDO EM 1!
 		sll.tail = node
 	}
 
 	return data
 }
 
+// Sets searcher's index attribute to the element appearance indexes.
 func (sll *SLL[T]) Find(searcher ISearcher[T]) {
 	var currentNode = sll.head
 	for index := range sll.GetLength() {
@@ -90,6 +96,7 @@ func (sll *SLL[T]) Find(searcher ISearcher[T]) {
 	}
 }
 
+// Returns the index of the first appearance of an element.
 func (sll *SLL[T]) SimpleFind(searcher ISimpleSearcher[T]) int {
 	var currentNode = sll.head
 	for index := range sll.GetLength() {
@@ -102,6 +109,7 @@ func (sll *SLL[T]) SimpleFind(searcher ISimpleSearcher[T]) int {
 	return -1
 }
 
+// Return's an element on a sll based on an index.
 func (sll *SLL[T]) Get(index int) T {
 	if sll.GetLength() <= 0 {
 		panic(errors.New("Empty list"))

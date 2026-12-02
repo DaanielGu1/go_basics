@@ -120,12 +120,14 @@ func (searcher *FindFirstSearcher[T]) GetIndex() int {
 
 // 2. All Searchers \\
 
+// Defines FindAllSearcher attributes.
 type FindAllSearcher[T any] struct {
 	flag bool
 	index []int
 	obj Comparable[T]
 }
 
+// Creates a FindAllSearcher in memory.
 func NewFindAll[T any](comparator Comparable[T]) *FindAllSearcher[T] {
 	return &FindAllSearcher[T] {
 		flag: false,
@@ -134,6 +136,7 @@ func NewFindAll[T any](comparator Comparable[T]) *FindAllSearcher[T] {
 	}
 }
 
+// Verifies if the searcher's element is equal to the one being compared and store element appearance indexes in the searcher.
 func (searcher *FindAllSearcher[T]) Search(other T, index int) {
 	if searcher.obj.equals(other) {
 		searcher.flag = true
@@ -141,14 +144,17 @@ func (searcher *FindAllSearcher[T]) Search(other T, index int) {
 	}
 }
 
+// Verifies if the searcher's element is equal to the compared element.
 func (searcher *FindAllSearcher[T]) Check(other T) bool {
 	return searcher.obj.equals(other)
 }
 
+// Returns false so the searcher will run through all the list.
 func (searcher *FindAllSearcher[T]) EarlyStop() bool {
 	return false
 }
 
+// Returns searcher's stored indexes.
 func (searcher *FindAllSearcher[T]) GetIndex() []int {
 	return searcher.index
 }
