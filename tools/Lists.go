@@ -6,7 +6,7 @@ import "errors"
 
 type SLL[T any] struct {
 	length int
-	rear   *node[T]
+	head   *node[T]
 	tail   *node[T]
 }
 
@@ -18,7 +18,7 @@ func (list *SLL[T]) Add(data T) {
 	n := newNode(data)
 
 	if list.length == 0 {
-		list.rear = n
+		list.head = n
 		list.tail = n
 	} else {
 		list.tail.next = n
@@ -54,8 +54,8 @@ func (sll *SLL[T]) Remove(index int) T {
 	sll.SetLength(sll.GetLength() - 1)
 
 	if index == 0 {
-		data := sll.rear.GetData()
-		sll.rear = sll.rear.GetNext()
+		data := sll.head.GetData()
+		sll.head = sll.head.GetNext()
 
 		if sll.length == 0 {
 			sll.tail = nil
@@ -64,7 +64,7 @@ func (sll *SLL[T]) Remove(index int) T {
 		return data
 	}
 
-	node := sll.rear.Walk(index - 1)
+	node := sll.head.Walk(index - 1)
 	data, ok := node.WalkGetData(1)
 	if !ok {
 		panic(errors.New("Index out of range"))
@@ -80,7 +80,7 @@ func (sll *SLL[T]) Remove(index int) T {
 }
 
 func (sll *SLL[T]) Find(searcher ISearcher[T]) {
-	var currentNode = sll.rear
+	var currentNode = sll.head
 	for index := range sll.GetLength() {
 		searcher.Search(currentNode.GetData(), index)
 		if searcher.EarlyStop() {
@@ -91,7 +91,7 @@ func (sll *SLL[T]) Find(searcher ISearcher[T]) {
 }
 
 func (sll *SLL[T]) SimpleFind(searcher ISimpleSearcher[T]) int {
-	var currentNode = sll.rear
+	var currentNode = sll.head
 	for index := range sll.GetLength() {
 		if searcher.Check(currentNode.GetData()) {
 			return index
@@ -112,13 +112,14 @@ func (sll *SLL[T]) Get(index int) T {
 
 		if index < 0 {
 			panic(errors.New("Index out of range"))
-		} 
-	} else { if index > sll.GetLength() - 1 {
+		}
+	} else {
+		if index > sll.GetLength()-1 {
 			panic(errors.New("Index out of range"))
 		}
 	}
 
-	node := sll.rear
+	node := sll.head
 	for range index {
 		node = node.next
 	}

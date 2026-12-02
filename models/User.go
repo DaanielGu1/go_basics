@@ -1,5 +1,6 @@
 package models
 
+// Define the attributes of a user.
 type User struct {
 	ID     int
 	Name   string
@@ -7,10 +8,12 @@ type User struct {
 	Groups []Group
 }
 
+// Return a user in the memory.
 func CreateNewUser(id int, name string, groups []Group, password string) *User {
 	return &User{ID: id, Name: name, Groups: groups, psw: password}
 }
 
+// Return the pointer of the wanted group in memory from user's attribute "Groups".
 func (user *User) GetGroup(groupName string) *Group {
 	for _, group := range user.Groups {
 		if group.Name == groupName {
@@ -20,6 +23,7 @@ func (user *User) GetGroup(groupName string) *Group {
 	return nil
 }
 
+// Return if the group is in user's attribute "Groups" or not.
 func (user *User) InGroup(groupName string) bool {
 	if user.Groups != nil {
 		for _, group := range user.Groups {
@@ -31,9 +35,8 @@ func (user *User) InGroup(groupName string) bool {
 	return false
 }
 
+// Add a wanted group in user's attribute "Groups".
 func (user *User) AddGroup(group *Group) bool {
-	// Esse método adiciona um novo grupo à lista de de grupos de um determinado usuário.
-
 	if group == nil {
 		return false
 	}
@@ -46,6 +49,7 @@ func (user *User) AddGroup(group *Group) bool {
 	return true
 }
 
+// Remove a wanted group from user's attribute "Groups".
 func (user *User) RemoveGroupFromUser(group *Group) *Group {
 	for index, userGroup := range user.Groups {
 		if userGroup == *group {

@@ -1,14 +1,12 @@
 package models
 
+// Define the attributes of a group.
 type Group struct {
 	ID   int
 	Name string
 }
 
+// Return a group in the memory.
 func CreateNewGroup(id int, groupName string) *Group {
-	/*
-	Cria o modelo struct da criação de um novo grupo no banco de dados, que sera utilizado
-	no "CreateGroup"
-	*/
 	return &Group{ID: id, Name: groupName}
 }

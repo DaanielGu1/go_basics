@@ -12,8 +12,8 @@ func TestInit(t *testing.T) {
 		t.Errorf("SLL.GetLength() = %d; want %d", list.GetLength(), 0)
 	}
 
-	if list.rear != nil {
-		t.Errorf("SLL.rear is not initialized as nil (axiom error)")
+	if list.head != nil {
+		t.Errorf("SLL.head is not initialized as nil (axiom error)")
 	}
 
 	if list.tail != nil {
@@ -79,27 +79,27 @@ func TestAddAndRemove(t *testing.T) {
 
 	list.Add(1)
 
-	if list.rear != list.tail {
-		t.Errorf("SLL.Add(); first call of method should set rear and tail as same node, but they aren't.")
+	if list.head != list.tail {
+		t.Errorf("SLL.Add(); first call of method should set head and tail as same node, but they aren't.")
 	}
 
 	list.Add(2)
-	if list.rear == list.tail {
-		t.Errorf("SLL.Add(); second call of method should set rear and tail as different nodes, but they aren't.")
+	if list.head == list.tail {
+		t.Errorf("SLL.Add(); second call of method should set head and tail as different nodes, but they aren't.")
 	}
 
-	if list.rear.next != list.tail {
-		t.Errorf("SLL.Add(); second call of method should set rear.next and tail as same nodes, but they aren't.")
+	if list.head.next != list.tail {
+		t.Errorf("SLL.Add(); second call of method should set head.next and tail as same nodes, but they aren't.")
 	}
 
 	list.Add(3)
 
-	if list.rear == list.tail {
-		t.Errorf("SLL.Add(); third call of method should set rear and tail as different nodes, but they aren't.")
+	if list.head == list.tail {
+		t.Errorf("SLL.Add(); third call of method should set head and tail as different nodes, but they aren't.")
 	}
 
-	if list.rear.next.next != list.tail {
-		t.Errorf("SLL.Add(); third call of method should set rear.next.next and tail as same nodes, but they aren't.")
+	if list.head.next.next != list.tail {
+		t.Errorf("SLL.Add(); third call of method should set head.next.next and tail as same nodes, but they aren't.")
 	}
 
 	obj := list.Remove(0)
@@ -148,7 +148,6 @@ func TestGet(t *testing.T) {
 		t.Errorf("SLL.Get() = %d; want %d; the method got issues while trying to get the expected element", obj, 2)
 	}
 
-
 }
 
 func TestAllSearcher(t *testing.T) {
@@ -189,7 +188,7 @@ func TestAllSearcher(t *testing.T) {
 	}
 
 	allSearcher = NewFindAll(NewStringComparable("noString"))
-	if(list.SimpleFind(allSearcher)) != -1 {
+	if (list.SimpleFind(allSearcher)) != -1 {
 		t.Errorf("SimpleFind() = %d; want -1; method shouldn't return any number except -1 when the element isn't in the list", list.SimpleFind(allSearcher))
 	}
 
@@ -246,27 +245,27 @@ func TestWalk(t *testing.T) {
 	sll.Add(1)
 	sll.Add(2)
 
-	rear := sll.rear
+	head := sll.head
 
-	shouldBeNil := rear.Walk(-1)
-
-	if shouldBeNil != nil {
-		t.Errorf("Walk() = %p; want nil; the method shouldn't return any value", shouldBeNil)
-	}
-
-	shouldBeNil = rear.Walk(100)
+	shouldBeNil := head.Walk(-1)
 
 	if shouldBeNil != nil {
 		t.Errorf("Walk() = %p; want nil; the method shouldn't return any value", shouldBeNil)
 	}
 
-	rear = rear.Walk(0)
+	shouldBeNil = head.Walk(100)
 
-	if rear.data != 3 {
-		t.Errorf("Walk() = %d; want %d; the method got issues while trying to get to the expected node when wanted node == 0", rear.data, 3)
+	if shouldBeNil != nil {
+		t.Errorf("Walk() = %p; want nil; the method shouldn't return any value", shouldBeNil)
 	}
 
-	node := rear.Walk(2)
+	head = head.Walk(0)
+
+	if head.data != 3 {
+		t.Errorf("Walk() = %d; want %d; the method got issues while trying to get to the expected node when wanted node == 0", head.data, 3)
+	}
+
+	node := head.Walk(2)
 
 	if node.data != 1 {
 		t.Errorf("Walk() = %d; want %d; the method got issues while trying to get to the expected node when wanted node != 0", node.data, 1)
@@ -341,7 +340,7 @@ func TestEquals(t *testing.T) {
 		t.Errorf("equals(): the comparable didn't verify the same string of the parameter.")
 	}
 
-	if !findFirstComparable.equals(5) {
+	if !findFirstComparable.Check(5) {
 		t.Errorf("equals(): the comparable didn't verify the same thing of the parameter.")
 	}
 }
@@ -349,25 +348,25 @@ func TestEquals(t *testing.T) {
 func TestRemovePanics(t *testing.T) {
 	t.Run("Empty list", func(t *testing.T) {
 		l := NewList[int]()
-		
+
 		defer func() {
 			if recover() == nil {
 				t.Error("Remove(): Expected panic removing an item in an empty list.")
 			}
 		}()
-		
+
 		l.Remove(0)
 	})
 	t.Run("Negative index out of range.", func(t *testing.T) {
 		l := NewList[int]()
 		l.Add(1)
-		
+
 		defer func() {
 			if recover() == nil {
 				t.Error("Remove(): Expected panic removing a negative index out of range.")
 			}
 		}()
-		
+
 		l.Remove(-5)
 	})
 
@@ -396,15 +395,15 @@ func TestRemovePanics(t *testing.T) {
 
 		defer func() {
 			r := recover()
-			
+
 			if r == nil {
 				t.Error("Remove(): Expected panic setting a length out of range.")
 			}
 
-			_, ok := r.(error) 
+			_, ok := r.(error)
 			if !ok {
-			t.Errorf("Remove() = %v; want index out of range set", r)
-		}
+				t.Errorf("Remove() = %v; want index out of range set", r)
+			}
 		}()
 
 		l.Remove(3)
